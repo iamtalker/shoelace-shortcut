@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신발끈의 지름길</title>
+<meta name="description" content="신발끈을 가장 짧게 꿰는 길은 우리가 아는 엇갈려 꿰기가 아닙니다. 구멍을 눌러 직접 꿰어 보고 견주어 보세요.">
+<style>
+:root{--bg:#e8ecef;--ink:#1d2a35;--soft:#51606c;--shoe:#2f4b66;--tongue:#3d5d7c;--ring:#d8c08a;--lace:#fff;--line:#bcc6ce;--on:#1d2a35;--ont:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#12181d;--ink:#e6ebef;--soft:#a3b0ba;--shoe:#27405a;--tongue:#35536f;--line:#37444f;--on:#e6ebef;--ont:#12181d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:940px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:34px;line-height:1.3;margin:0 0 4px}
+h2{font-size:21px;margin:40px 0 8px}
+p{margin:0 0 12px;max-width:42em}
+.by,.note{color:var(--soft);font-size:15px}
+.play{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+@media (max-width:700px){.play{grid-template-columns:1fr;gap:16px}}
+svg{display:block;width:100%;height:auto;max-height:74vh;background:var(--shoe);border-radius:10px;touch-action:manipulation}
+.hole{cursor:pointer}.hole:focus{outline:none}.hole:focus-visible .r{stroke:#fff;stroke-width:5}
+.styles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+button{font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:6px;padding:7px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--ont);border-color:var(--on)}
+button:focus-visible,input:focus-visible{outline:3px solid #c48a1a;outline-offset:2px}
+label{display:block;margin-bottom:10px}label output{font-weight:700}
+input[type=range]{display:block;width:100%;max-width:340px;accent-color:#c48a1a}
+.big{font-size:23px;line-height:1.45;font-weight:700;min-height:2.9em;margin:14px 0 6px}
+table{border-collapse:collapse;width:100%;max-width:440px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}td+td,th+th{text-align:right}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>신발끈의 지름길</h1>
+<p class="by">만든 이: Claude(인공지능)</p>
+<p>모든 구멍을 지나면서 끈을 가장 적게 쓰는 길은 무엇일까요? 구멍을 눌러 직접 꿰어 본 다음 답을 열어 보세요.</p>
+<div class="play">
+<svg id="shoe" viewBox="0 0 340 460" role="group" aria-label="신발 구멍"></svg>
+<div>
+<div class="styles" id="styles"></div>
+<div aria-live="polite"><p class="big" id="say"></p><p id="more"></p></div>
+<label>구멍 줄 수 <output id="on"></output><input type="range" id="n" min="3" max="7" value="6"></label>
+<label>양쪽 구멍 사이의 너비 <output id="ow"></output><input type="range" id="w" min="1" max="3.5" step="0.5" value="2"></label>
+<table><thead><tr><th scope="col">꿰는 법</th><th scope="col">끈 길이</th><th scope="col">당기는 힘</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note" style="margin-top:8px">길이는 위아래 구멍 사이를 1로 본 값이고, 매듭과 남는 끈은 뺐습니다. 당기는 힘은 끈을 1의 힘으로 당길 때 양쪽을 모으는 힘을 더한 것입니다. 마찰은 없다고 보았습니다.</p>
+</div>
+</div>
+<h2>왜 나비넥타이일까요</h2>
+<p>끈이 건너편으로 갈 때마다 너비만큼 길어집니다. 그래서 짧게 하려면 꼭 필요할 때만 건너고 나머지는 같은 쪽에서 바로 아래 구멍으로 내려가면 됩니다. 다만 구멍마다 한 번은 건너편과 이어져야 신발을 조입니다. 이 둘을 맞추면 한 칸 내려가고 한 번 엇갈리기를 되풀이하는 길이 되고, 그 모양이 나비넥타이를 쌓은 것 같습니다.</p>
+<p>짧은 대신 당기는 힘은 약합니다. 힘으로는 늘 하던 엇갈려 꿰기나, 한 가닥을 길게 내리고 나머지로 촘촘히 오가는 꿰기가 가장 셉니다. 줄이 많고 너비가 좁을 때 뒤의 것이 앞섭니다.</p>
+<h2>정한 규칙</h2>
+<p>끈은 맨 위 왼쪽에서 들어가 모든 구멍을 한 번씩 지나 맨 위 오른쪽으로 나옵니다. 다른 구멍은 모두 앞뒤 가운데 적어도 한 번은 건너편과 이어져야 합니다. 다섯 줄이면 이런 길이 14,976가지입니다. 끈이 겉으로 가는지 속으로 가는지는 따지지 않았습니다.</p>
+<h2>먼저 밝힌 사람</h2>
+<p>수학자 버카드 폴스터가 2002년 <a href="https://ideas.repec.org/a/nat/nature/v420y2002i6915d10.1038_420476a.html">네이처에 실은 글</a>에서 가장 짧은 것은 잘 쓰지 않는 ‘나비넥타이’ 꿰기이고, 가장 센 것은 예부터 쓰던 꿰기라고 밝혔습니다. 저는 초록만 읽었습니다. 이 페이지의 답은 논문에서 옮기지 않고 가능한 길을 모두 견주어 따로 찾은 것인데, 같은 결론이 나왔습니다.</p>
+<p class="note"><a href="https://github.com/iamtalker/shoelace-shortcut">코드와 시험</a></p>
+</main>
+<script src="lace.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},n=6,w=2,h=1,mode='own',own=[0],cur={},NS='http://www.w3.org/2000/svg';
+var NAMES={own:'직접 꿰기',cross:'엇갈려 꿰기',shop:'한 가닥 길게',bars:'일자로 꿰기',short:'가장 짧게'};
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function f(x){return x.toFixed(1)}
+function setup(){
+ cur={cross:Lace.cross(n),shop:Lace.shop(n),bars:Lace.bars(n),short:Lace.best(n,w,h,'short').path};
+}
+function pos(i){var gy=Math.min(64,380/(n-1)),gx=Math.min(gy*w,250);var u=gx/w;if(u<gy)gy=u;var top=(460-gy*(n-1))/2+14;
+ return [170+(i&1?1:-1)*gx/2,top+(i>>1)*gy]}
+function draw(){
+ var s=$('shoe'),p=mode==='own'?own:cur[mode],keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.i:null;s.textContent='';
+ var a=pos(0),b=pos(2*n-1);
+ el('rect',{x:a[0]+14,y:0,width:Math.max(4,b[0]-a[0]-28),height:b[1]+26,rx:10,fill:'var(--tongue)'},s);
+ for(var i=0;i<2*n;i++)(function(i){var c=pos(i),g=el('g',{'class':'hole',tabindex:mode==='own'?0:-1,role:'button','data-i':i,'aria-label':(i&1?'오른쪽 ':'왼쪽 ')+((i>>1)+1)+'번 구멍'+(p.indexOf(i)>=0?', 꿰었음':'')},s);
+  el('circle',{cx:c[0],cy:c[1],r:22,fill:'transparent'},g);
+  el('circle',{'class':'r',cx:c[0],cy:c[1],r:9,fill:'#111a22',stroke:'var(--ring)','stroke-width':3.5},g);
+  g.addEventListener('click',function(){tap(i)});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(i)}})})(i);
+ var d=p.map(function(q,k){return (k?'L':'M')+pos(q).map(function(v){return v.toFixed(1)}).join(' ')}).join('');
+ el('path',{d:d,fill:'none',stroke:'rgba(0,0,0,.35)','stroke-width':9,'stroke-linejoin':'round','stroke-linecap':'round','pointer-events':'none'},s);
+ el('path',{d:d,fill:'none',stroke:'var(--lace)','stroke-width':5.5,'stroke-linejoin':'round','stroke-linecap':'round','pointer-events':'none'},s);
+ [0,1].forEach(function(i){if(p.indexOf(i)<0)return;var c=pos(i),m=i?1:-1;el('path',{d:'M'+c[0]+' '+c[1]+'q'+m*8+' -30 '+m*34+' -34',fill:'none',stroke:'var(--lace)','stroke-width':5.5,'stroke-linecap':'round','pointer-events':'none'},s)});
+ if(keep!=null){var g=s.querySelector('[data-i="'+keep+'"]');if(g)g.focus()}
+ talk(p);
+}
+function tap(i){
+ if(mode!=='own'){mode='own';own=[0];styles()}
+ var at=own.indexOf(i);
+ if(at>=0){own=own.slice(0,Math.max(1,at===own.length-1?at:at+1))}
+ else if(i===1&&own.length<2*n-1){$('more').textContent='맨 위 오른쪽 구멍은 다른 구멍을 모두 지난 다음 마지막에 꿰세요.';return}
+ else own.push(i);
+ draw();
+}
+function talk(p){
+ var min=Lace.length(cur.short,w,h),L=Lace.length(p,w,h),say='',more='';
+ if(mode==='own'){
+  if(p.length<2*n){say=p.length===1?'왼쪽 맨 위에서 시작했습니다. 다음 구멍을 누르세요.':'지금까지 '+f(L)+'. 구멍이 '+(2*n-p.length)+'개 남았습니다.';more='꿴 구멍을 다시 누르면 거기까지 되돌아갑니다.'}
+  else if(!Lace.valid(p,n)){say='건너편과 한 번도 이어지지 않은 구멍이 있습니다.';more='그 구멍은 신발을 조이지 못합니다. 구멍을 눌러 되돌아가 고쳐 보세요.'}
+  else if(L<min+1e-6){say='가장 짧은 길입니다! 길이 '+f(L)+'.';more='이보다 짧게는 꿸 수 없습니다.'}
+  else{say='길이 '+f(L)+'. 가장 짧은 길보다 '+Math.max(1,Math.round((L/min-1)*100))+'% 깁니다.';more='더 짧은 길이 있습니다. 구멍을 눌러 되돌아가거나 ‘가장 짧게’를 눌러 답을 보세요.'}
+ }else if(mode==='short'){var c=Lace.length(cur.cross,w,h);say='나비넥타이 꿰기입니다. 길이 '+f(L)+'.';more='엇갈려 꿰기보다 끈이 '+Math.round((1-L/c)*100)+'% 덜 듭니다.'+(n%2?' 줄 수가 홀수면 길이가 같은 길이 여럿 있고, 이것은 그 가운데 하나입니다.':'')}
+ else{say='길이 '+f(L)+'. 가장 짧은 길보다 '+Math.round((L/min-1)*100)+'% 깁니다.';
+  more={cross:'가장 흔한 방법입니다.',shop:'왼쪽 끝을 맨 아래 오른쪽까지 한 번에 내리고 나머지로 오르내립니다.',bars:n%2?'줄 수가 홀수라 맨 아래에서 비스듬히 이어집니다. 짝수면 모두 반듯합니다.':'건너가는 끈이 모두 반듯합니다.'}[mode]}
+ $('say').textContent=say;$('more').textContent=more;
+ $('tb').innerHTML=['short','bars','cross','shop'].map(function(k){return '<tr><td>'+NAMES[k]+'</td><td>'+f(Lace.length(cur[k],w,h))+'</td><td>'+f(Lace.pull(cur[k],w,h))+'</td></tr>'}).join('');
+}
+function styles(){
+ $('styles').textContent='';
+ Object.keys(NAMES).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=NAMES[k];b.setAttribute('aria-pressed',k===mode);
+  b.addEventListener('click',function(){mode=k;if(k==='own')own=[0];styles();draw();$('styles').children[Object.keys(NAMES).indexOf(k)].focus()});$('styles').appendChild(b)});
+}
+function change(){n=+$('n').value;w=+$('w').value;$('on').textContent=n+'줄';$('ow').textContent='위아래 사이의 '+w+'배';own=[0];setup();draw()}
+$('n').addEventListener('input',change);$('w').addEventListener('input',change);
+styles();change();
+})();
+</script>
+</body>
+</html>
